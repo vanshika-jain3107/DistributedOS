@@ -26,3 +26,71 @@ export interface TokenResponse {
   token_type: string;
   user: User;
 }
+
+export interface Retailer {
+  retailer_id: number;
+  business_name: string;
+  contact_person: string;
+  phone: string;
+  address: string;
+  assigned_salesperson_id: number | null;
+  assigned_salesperson_name: string | null;
+  credit_limit: string;
+  current_balance: string;
+}
+
+export interface RetailerPayload {
+  business_name: string;
+  contact_person: string;
+  phone: string;
+  address: string;
+  assigned_salesperson_id: number | null;
+  credit_limit: number;
+}
+
+export interface Product {
+  product_id: number;
+  sku: string;
+  name: string;
+  category: string;
+  unit_price: string;
+  stock_quantity: number;
+  reorder_threshold: number;
+  is_low_stock: boolean;
+}
+
+export interface ProductPayload {
+  sku: string;
+  name: string;
+  category: string;
+  unit_price: number;
+  stock_quantity: number;
+  reorder_threshold: number;
+}
+
+export interface Salesperson {
+  user_id: number;
+  name: string;
+  email: string;
+  role: UserRole;
+  is_active: boolean;
+  created_at: string;
+  assigned_retailer_count: number;
+}
+
+export interface SalesActivity {
+  activity_id: number;
+  salesperson_id: number;
+  salesperson_name: string | null;
+  retailer_id: number;
+  retailer_name: string | null;
+  visit_date: string;
+  notes: string;
+  outcome: string;
+}
+
+export interface ActivityPayload {
+  retailer_id: number;
+  notes: string;
+  outcome: string;
+}

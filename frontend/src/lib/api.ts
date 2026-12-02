@@ -1,6 +1,13 @@
 import type {
+  ActivityPayload,
   LoginRequest,
+  Product,
+  ProductPayload,
   RegisterRequest,
+  Retailer,
+  RetailerPayload,
+  SalesActivity,
+  Salesperson,
   TokenResponse,
   User,
 } from "./types";
@@ -42,6 +49,10 @@ async function request<T>(
     throw new Error(message);
   }
 
+  if (response.status === 204) {
+    return undefined as T;
+  }
+
   return (await response.json()) as T;
 }
 
@@ -61,4 +72,108 @@ export function loginUser(payload: LoginRequest): Promise<TokenResponse> {
 
 export function fetchCurrentUser(token: string): Promise<User> {
   return request<User>("/api/auth/me", { method: "GET" }, token);
+}
+
+// Retailers
+export function fetchRetailers(token: string, search?: string): Promise<Retailer[]> {
+  const query = search?.trim() ? `?search=${encodeURIComponent(search.trim())}` : "";
+  return request<Retailer[]>(`/api/retailers${query}`, { method: "GET" }, token);
+}
+
+export function createRetailer(token: string, payload: RetailerPayload): Promise<Retailer> {
+  return request<Retailer>(
+    "/api/retailers",
+    { method: "POST", body: JSON.stringify(payload) },
+    token,
+  );
+}
+
+export function updateRetailer(
+  token: string,
+  retailerId: number,
+  payload: Partial<RetailerPayload>,
+): Promise<Retailer> {
+  return request<Retailer>(
+    `/api/retailers/${retailerId}`,
+    { method: "PATCH", body: JSON.stringify(payload) },
+    token,
+  );
+}
+
+export function deleteRetailer(token: string, retailerId: number): Promise<void> {
+  return request<void>(`/api/retailers/${retailerId}`, { method: "DELETE" }, token);
+}
+
+// Products
+export function fetchProducts(
+  token: string,
+  options?: { search?: string; lowStock?: boolean },
+): Promise<Product[]> {
+  const params = new URLSearchParams();
+  if (options?.search?.trim()) {
+    params.set("search", options.search.trim());
+  }
+  if (options?.lowStock) {
+    params.set("low_stock", "true");
+  }
+  const qs = params.toString() ? `?${params.toString()}` : "";
+  return request<Product[]>(`/api/products${qs}`, { method: "GET" }, token);
+}
+
+export function createProduct(token: string, payload: ProductPayload): Promise<Product> {
+  return request<Product>(
+    "/api/products",
+    { method: "POST", body: JSON.stringify(payload) },
+    token,
+  );
+}
+
+export function updateProduct(
+  token: string,
+  productId: number,
+  payload: Partial<ProductPayload>,
+): Promise<Product> {
+  return request<Product>(
+    `/api/products/${productId}`,
+    { method: "PATCH", body: JSON.stringify(payload) },
+    token,
+  );
+}
+
+export function deleteProduct(token: string, productId: number): Promise<void> {
+  return request<void>(`/api/products/${productId}`, { method: "DELETE" }, token);
+}
+
+// Salespersons
+export function fetchSalespersons(token: string): Promise<Salesperson[]> {
+  return request<Salesperson[]>("/api/salespersons", { method: "GET" }, token);
+}
+
+export function updateSalesperson(
+  token: string,
+  userId: number,
+  payload: { name?: string; is_active?: boolean },
+): Promise<Salesperson> {
+  return request<Salesperson>(
+    `/api/salespersons/${userId}`,
+    { method: "PATCH", body: JSON.stringify(payload) },
+    token,
+  );
+}
+
+// Sales Activities
+export function fetchActivities(token: string, retailerId?: number): Promise<SalesActivity[]> {
+  const qs = retailerId ? `?retailer_id=${retailerId}` : "";
+  return request<SalesActivity[]>(`/api/activities${qs}`, { method: "GET" }, token);
+}
+
+export function createActivity(
+  token: string,
+  payload: ActivityPayload,
+): Promise<SalesActivity> {
+  return request<SalesActivity>(
+    "/api/activities",
+    { method: "POST", body: JSON.stringify(payload) },
+    token,
+  );
 }

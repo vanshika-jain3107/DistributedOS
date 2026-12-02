@@ -4,7 +4,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import settings
-from app.routers import auth
+from app.routers import activities, auth, products, retailers, salespersons
 
 app = FastAPI(
     title="DistributorOS API",
@@ -21,6 +21,10 @@ app.add_middleware(
 )
 
 app.include_router(auth.router)
+app.include_router(retailers.router)
+app.include_router(products.router)
+app.include_router(salespersons.router)
+app.include_router(activities.router)
 
 
 @app.get("/health", tags=["Health"])

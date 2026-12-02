@@ -1,11 +1,45 @@
+import Link from "next/link";
+
+const SALESPERSON_CARDS = [
+  {
+    href: "/salesperson/retailers",
+    title: "My Retailers",
+    description: "View retailers assigned to you along with credit limits and balances.",
+  },
+  {
+    href: "/salesperson/products",
+    title: "Product Catalog",
+    description: "Check SKU unit prices, available stock, and low-stock indicators.",
+  },
+  {
+    href: "/salesperson/activities",
+    title: "Visit Activities",
+    description: "Log store visits, notes, and outcomes for your assigned retailers.",
+  },
+];
+
 export default function SalespersonHomePage() {
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-      <h2 className="text-xl font-semibold text-slate-900">Salesperson Workspace</h2>
-      <p className="mt-2 text-sm text-slate-600">
-        Role-based access verified for <span className="font-semibold">SALESPERSON</span>.
-        Assigned retailers, order creation, and visit activity logging will be added in Phases 2–4.
-      </p>
+    <div className="space-y-6">
+      <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+        <h2 className="text-xl font-semibold text-slate-900">Salesperson Workspace</h2>
+        <p className="mt-1 text-sm text-slate-600">
+          Access your assigned retailers, browse product stock, and log field visits.
+        </p>
+      </div>
+
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+        {SALESPERSON_CARDS.map((card) => (
+          <Link
+            key={card.href}
+            href={card.href}
+            className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-slate-400"
+          >
+            <h3 className="text-base font-semibold text-slate-900">{card.title}</h3>
+            <p className="mt-1 text-sm text-slate-600">{card.description}</p>
+          </Link>
+        ))}
+      </div>
     </div>
   );
 }
