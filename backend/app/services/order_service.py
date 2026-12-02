@@ -6,6 +6,7 @@ from decimal import Decimal
 from fastapi import HTTPException, status
 from sqlalchemy.orm import Session, joinedload
 
+from app.models.invoice import Invoice
 from app.models.order import Order, OrderItem, OrderStatus
 from app.models.product import Product
 from app.models.retailer import Retailer
@@ -16,6 +17,7 @@ from app.schemas.order import (
     OrderResponse,
     OrderStatusUpdate,
 )
+from app.services.billing_service import build_invoice_for_order
 
 ALLOWED_STATUS_TRANSITIONS: dict[OrderStatus, set[OrderStatus]] = {
     OrderStatus.PENDING: {OrderStatus.CONFIRMED, OrderStatus.CANCELLED},
@@ -206,6 +208,8 @@ def create_order(db: Session, current_user: User, payload: OrderCreate) -> Order
             for product_id, quantity in qty_by_product.items():
                 products[product_id].stock_quantity -= quantity
             retailer.current_balance = Decimal(retailer.current_balance) + total_amount
+            db.flush()
+            db.add(build_invoice_for_order(order, net_days=30))
 
         db.commit()
     except HTTPException:
@@ -297,6 +301,11 @@ def update_order_status(
             for item in order.items:
                 products[item.product_id].stock_quantity -= item.quantity
             retailer.current_balance = Decimal(retailer.current_balance) + Decimal(order.total_amount)
+            existing_invoice = (
+                db.query(Invoice).filter(Invoice.order_id == order.order_id).first()
+            )
+            if existing_invoice is None:
+                db.add(build_invoice_for_order(order, net_days=30))
 
         # CONFIRMED -> CANCELLED: atomically restore stock & decrement retailer balance
         elif order.status == OrderStatus.CONFIRMED and payload.status == OrderStatus.CANCELLED:

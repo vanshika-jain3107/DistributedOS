@@ -1,9 +1,15 @@
 import type {
   ActivityPayload,
+  Invoice,
+  InvoiceDetail,
   LoginRequest,
   Order,
   OrderCreatePayload,
   OrderStatus,
+  OverdueCollectionsResponse,
+  Payment,
+  PaymentCreatePayload,
+  PaymentStatus,
   Product,
   ProductPayload,
   RegisterRequest,
@@ -206,4 +212,38 @@ export function updateOrderStatus(
     token,
   );
 }
+
+// Invoices, Payments & Collections
+export function fetchInvoices(token: string, statusFilter?: PaymentStatus): Promise<Invoice[]> {
+  const qs = statusFilter ? `?status=${statusFilter}` : "";
+  return request<Invoice[]>(`/api/invoices${qs}`, { method: "GET" }, token);
+}
+
+export function fetchInvoiceDetail(token: string, invoiceId: number): Promise<InvoiceDetail> {
+  return request<InvoiceDetail>(`/api/invoices/${invoiceId}`, { method: "GET" }, token);
+}
+
+export function createInvoice(
+  token: string,
+  payload: { order_id: number; net_days?: number },
+): Promise<Invoice> {
+  return request<Invoice>(
+    "/api/invoices",
+    { method: "POST", body: JSON.stringify(payload) },
+    token,
+  );
+}
+
+export function recordPayment(token: string, payload: PaymentCreatePayload): Promise<Payment> {
+  return request<Payment>(
+    "/api/payments",
+    { method: "POST", body: JSON.stringify(payload) },
+    token,
+  );
+}
+
+export function fetchOverdueCollections(token: string): Promise<OverdueCollectionsResponse> {
+  return request<OverdueCollectionsResponse>("/api/collections/overdue", { method: "GET" }, token);
+}
+
 

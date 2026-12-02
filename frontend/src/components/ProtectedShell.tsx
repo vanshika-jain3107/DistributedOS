@@ -17,6 +17,8 @@ const ADMIN_NAV = [
   { href: "/admin/retailers", label: "Retailers" },
   { href: "/admin/products", label: "Products" },
   { href: "/admin/orders", label: "Orders" },
+  { href: "/admin/invoices", label: "Invoices" },
+  { href: "/admin/collections", label: "Collections" },
   { href: "/admin/salespersons", label: "Salespersons" },
 ];
 
@@ -25,7 +27,9 @@ const SALESPERSON_NAV = [
   { href: "/salesperson/retailers", label: "My Retailers" },
   { href: "/salesperson/products", label: "Products" },
   { href: "/salesperson/orders", label: "Orders" },
-  { href: "/salesperson/activities", label: "Visit Activities" },
+  { href: "/salesperson/invoices", label: "Invoices" },
+  { href: "/salesperson/collections", label: "Collections" },
+  { href: "/salesperson/activities", label: "Activities" },
 ];
 
 export function ProtectedShell({ allowedRole, title, children }: ProtectedShellProps) {
@@ -55,8 +59,8 @@ export function ProtectedShell({ allowedRole, title, children }: ProtectedShellP
   const navItems = allowedRole === "ADMIN" ? ADMIN_NAV : SALESPERSON_NAV;
 
   return (
-    <div className="min-h-screen bg-slate-50">
-      <header className="border-b border-slate-200 bg-white">
+    <div className="min-h-screen bg-slate-50 print:bg-white">
+      <header className="border-b border-slate-200 bg-white print:hidden">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
           <div className="flex items-center gap-6">
             <div className="flex items-center gap-3">

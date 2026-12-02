@@ -17,6 +17,16 @@ const ADMIN_CARDS = [
     description: "Create orders, enforce credit limits, and manage fulfillment status.",
   },
   {
+    href: "/admin/invoices",
+    title: "Invoices & Payments",
+    description: "View auto-generated invoices, print bills, and record payments.",
+  },
+  {
+    href: "/admin/collections",
+    title: "Overdue Collections",
+    description: "Track past-due aging buckets (0-30, 31-60, 61-90, 90+ days).",
+  },
+  {
     href: "/admin/salespersons",
     title: "Salespersons",
     description: "View field representatives, assigned retailer counts, and active status.",

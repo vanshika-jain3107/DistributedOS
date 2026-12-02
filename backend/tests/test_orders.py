@@ -9,6 +9,7 @@ from fastapi.testclient import TestClient
 from app.database import get_db
 from app.dependencies import get_current_user
 from app.main import app
+from app.models.invoice import Invoice
 from app.models.order import Order, OrderStatus
 from app.models.product import Product
 from app.models.retailer import Retailer
@@ -52,6 +53,7 @@ class _InMemoryDB:
         self.retailers = retailers
         self.products = products
         self.orders = orders
+        self.invoices: list[Invoice] = []
         self.committed = False
         self.rolled_back = False
 
@@ -62,7 +64,12 @@ class _InMemoryDB:
             return _InMemoryQuery(self.products, model)
         if model is Order:
             return _InMemoryQuery(self.orders, model)
+        if model is Invoice:
+            return _InMemoryQuery(self.invoices, model)
         raise AssertionError(f"Unexpected model: {model}")
+
+    def flush(self):
+        return None
 
     def add(self, obj):
         if isinstance(obj, Order):
@@ -81,6 +88,10 @@ class _InMemoryDB:
                     (p for p in self.products if p.product_id == item.product_id), None
                 )
             self.orders.append(obj)
+        elif isinstance(obj, Invoice):
+            if obj.invoice_id is None:
+                obj.invoice_id = len(self.invoices) + 1
+            self.invoices.append(obj)
 
     def commit(self):
         self.committed = True

@@ -130,3 +130,75 @@ export interface OrderCreatePayload {
   confirm_immediately?: boolean;
 }
 
+export type PaymentStatus = "UNPAID" | "PARTIAL" | "PAID" | "OVERDUE";
+export type PaymentMode = "CASH" | "UPI" | "BANK_TRANSFER" | "CHEQUE";
+
+export interface Payment {
+  payment_id: number;
+  invoice_id: number;
+  retailer_id: number;
+  retailer_name: string | null;
+  payment_date: string;
+  amount_paid: string;
+  payment_mode: PaymentMode;
+  recorded_by: number;
+  recorded_by_name: string | null;
+}
+
+export interface PaymentCreatePayload {
+  invoice_id: number;
+  amount_paid: number;
+  payment_mode: PaymentMode;
+}
+
+export interface Invoice {
+  invoice_id: number;
+  order_id: number;
+  retailer_id: number;
+  retailer_name: string | null;
+  invoice_date: string;
+  due_date: string;
+  total_amount: string;
+  paid_amount: string;
+  outstanding_amount: string;
+  payment_status: PaymentStatus;
+}
+
+export interface InvoiceDetail extends Invoice {
+  retailer_contact: string | null;
+  retailer_phone: string | null;
+  retailer_address: string | null;
+  items: OrderItem[];
+  payments: Payment[];
+}
+
+export interface OverdueInvoiceItem {
+  invoice_id: number;
+  order_id: number;
+  retailer_id: number;
+  retailer_name: string;
+  retailer_phone: string | null;
+  invoice_date: string;
+  due_date: string;
+  total_amount: string;
+  paid_amount: string;
+  outstanding_amount: string;
+  payment_status: PaymentStatus;
+  days_past_due: number;
+  aging_bucket: string;
+}
+
+export interface AgingBucketSummary {
+  bucket: string;
+  count: number;
+  total_outstanding: string;
+}
+
+export interface OverdueCollectionsResponse {
+  total_overdue_amount: string;
+  total_overdue_count: number;
+  buckets: AgingBucketSummary[];
+  items: OverdueInvoiceItem[];
+}
+
+

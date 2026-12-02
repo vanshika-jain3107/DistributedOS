@@ -17,6 +17,16 @@ const SALESPERSON_CARDS = [
     description: "Place orders for assigned retailers with live stock and credit checks.",
   },
   {
+    href: "/salesperson/invoices",
+    title: "Invoices & Payments",
+    description: "View invoices and record partial or full payments.",
+  },
+  {
+    href: "/salesperson/collections",
+    title: "Overdue Collections",
+    description: "Follow up on overdue invoices for your assigned retailers.",
+  },
+  {
     href: "/salesperson/activities",
     title: "Visit Activities",
     description: "Log store visits, notes, and outcomes for your assigned retailers.",
