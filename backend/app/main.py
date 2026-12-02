@@ -1,0 +1,29 @@
+"""DistributorOS FastAPI application entry point."""
+
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+
+from app.config import settings
+from app.routers import auth
+
+app = FastAPI(
+    title="DistributorOS API",
+    version="0.1.0",
+    description="B2B Distributor & Retailer Management System API",
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=settings.cors_origins_list,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+app.include_router(auth.router)
+
+
+@app.get("/health", tags=["Health"])
+def health_check() -> dict[str, str]:
+    """Liveness probe endpoint."""
+    return {"status": "ok"}
