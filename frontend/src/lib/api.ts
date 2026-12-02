@@ -1,6 +1,9 @@
 import type {
   ActivityPayload,
   LoginRequest,
+  Order,
+  OrderCreatePayload,
+  OrderStatus,
   Product,
   ProductPayload,
   RegisterRequest,
@@ -177,3 +180,30 @@ export function createActivity(
     token,
   );
 }
+
+// Orders
+export function fetchOrders(token: string, statusFilter?: OrderStatus): Promise<Order[]> {
+  const qs = statusFilter ? `?status=${statusFilter}` : "";
+  return request<Order[]>(`/api/orders${qs}`, { method: "GET" }, token);
+}
+
+export function createOrder(token: string, payload: OrderCreatePayload): Promise<Order> {
+  return request<Order>(
+    "/api/orders",
+    { method: "POST", body: JSON.stringify(payload) },
+    token,
+  );
+}
+
+export function updateOrderStatus(
+  token: string,
+  orderId: number,
+  status: OrderStatus,
+): Promise<Order> {
+  return request<Order>(
+    `/api/orders/${orderId}/status`,
+    { method: "PATCH", body: JSON.stringify({ status }) },
+    token,
+  );
+}
+

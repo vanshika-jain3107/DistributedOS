@@ -12,6 +12,11 @@ const SALESPERSON_CARDS = [
     description: "Check SKU unit prices, available stock, and low-stock indicators.",
   },
   {
+    href: "/salesperson/orders",
+    title: "Orders",
+    description: "Place orders for assigned retailers with live stock and credit checks.",
+  },
+  {
     href: "/salesperson/activities",
     title: "Visit Activities",
     description: "Log store visits, notes, and outcomes for your assigned retailers.",

@@ -12,6 +12,11 @@ const ADMIN_CARDS = [
     description: "Manage SKUs, unit prices, inventory counts, and low-stock alerts.",
   },
   {
+    href: "/admin/orders",
+    title: "Orders & Credit",
+    description: "Create orders, enforce credit limits, and manage fulfillment status.",
+  },
+  {
     href: "/admin/salespersons",
     title: "Salespersons",
     description: "View field representatives, assigned retailer counts, and active status.",

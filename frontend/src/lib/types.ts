@@ -94,3 +94,39 @@ export interface ActivityPayload {
   notes: string;
   outcome: string;
 }
+
+export type OrderStatus =
+  | "PENDING"
+  | "CONFIRMED"
+  | "DISPATCHED"
+  | "DELIVERED"
+  | "CANCELLED";
+
+export interface OrderItem {
+  item_id: number;
+  product_id: number;
+  product_sku: string | null;
+  product_name: string | null;
+  quantity: number;
+  unit_price: string;
+  subtotal: string;
+}
+
+export interface Order {
+  order_id: number;
+  retailer_id: number;
+  retailer_name: string | null;
+  salesperson_id: number;
+  salesperson_name: string | null;
+  order_date: string;
+  status: OrderStatus;
+  total_amount: string;
+  items: OrderItem[];
+}
+
+export interface OrderCreatePayload {
+  retailer_id: number;
+  items: { product_id: number; quantity: number }[];
+  confirm_immediately?: boolean;
+}
+

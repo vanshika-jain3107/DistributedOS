@@ -16,6 +16,7 @@ const ADMIN_NAV = [
   { href: "/admin", label: "Overview" },
   { href: "/admin/retailers", label: "Retailers" },
   { href: "/admin/products", label: "Products" },
+  { href: "/admin/orders", label: "Orders" },
   { href: "/admin/salespersons", label: "Salespersons" },
 ];
 
@@ -23,6 +24,7 @@ const SALESPERSON_NAV = [
   { href: "/salesperson", label: "Overview" },
   { href: "/salesperson/retailers", label: "My Retailers" },
   { href: "/salesperson/products", label: "Products" },
+  { href: "/salesperson/orders", label: "Orders" },
   { href: "/salesperson/activities", label: "Visit Activities" },
 ];
 
