@@ -1,5 +1,7 @@
 import type {
   ActivityPayload,
+  AnalyticsSummary,
+  DemandForecastItem,
   Invoice,
   InvoiceDetail,
   LoginRequest,
@@ -9,6 +11,7 @@ import type {
   OverdueCollectionsResponse,
   Payment,
   PaymentCreatePayload,
+  PaymentRiskItem,
   PaymentStatus,
   Product,
   ProductPayload,
@@ -245,5 +248,19 @@ export function recordPayment(token: string, payload: PaymentCreatePayload): Pro
 export function fetchOverdueCollections(token: string): Promise<OverdueCollectionsResponse> {
   return request<OverdueCollectionsResponse>("/api/collections/overdue", { method: "GET" }, token);
 }
+
+// Executive Analytics & ML
+export function fetchAnalyticsSummary(token: string): Promise<AnalyticsSummary> {
+  return request<AnalyticsSummary>("/api/analytics/summary", { method: "GET" }, token);
+}
+
+export function fetchPaymentRisk(token: string): Promise<PaymentRiskItem[]> {
+  return request<PaymentRiskItem[]>("/api/analytics/payment-risk", { method: "GET" }, token);
+}
+
+export function fetchDemandForecast(token: string): Promise<DemandForecastItem[]> {
+  return request<DemandForecastItem[]>("/api/analytics/demand-forecast", { method: "GET" }, token);
+}
+
 
 

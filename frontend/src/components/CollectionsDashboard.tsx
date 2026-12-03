@@ -40,7 +40,9 @@ export function CollectionsDashboard({ invoiceBasePath }: CollectionsDashboardPr
   }, [token]);
 
   useEffect(() => {
-    void loadCollections();
+    queueMicrotask(() => {
+      void loadCollections();
+    });
   }, [loadCollections]);
 
   return (

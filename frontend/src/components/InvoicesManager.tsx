@@ -41,7 +41,9 @@ export function InvoicesManager({ basePath }: InvoicesManagerProps) {
   }, [statusFilter, token]);
 
   useEffect(() => {
-    void loadInvoices();
+    queueMicrotask(() => {
+      void loadInvoices();
+    });
   }, [loadInvoices]);
 
   return (

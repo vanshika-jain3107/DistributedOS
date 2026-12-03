@@ -34,7 +34,9 @@ export function InvoiceDetailView({ invoiceId, backHref }: InvoiceDetailViewProp
   }, [invoiceId, token]);
 
   useEffect(() => {
-    void loadDetail();
+    queueMicrotask(() => {
+      void loadDetail();
+    });
   }, [loadDetail]);
 
   if (loading) {

@@ -48,7 +48,9 @@ export function ProductsManager({ mode }: ProductsManagerProps) {
   }, [lowStockOnly, search, token]);
 
   useEffect(() => {
-    void loadProducts();
+    queueMicrotask(() => {
+      void loadProducts();
+    });
   }, [loadProducts]);
 
   function openCreateModal() {

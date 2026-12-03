@@ -14,6 +14,7 @@ interface ProtectedShellProps {
 
 const ADMIN_NAV = [
   { href: "/admin", label: "Overview" },
+  { href: "/admin/dashboard", label: "Dashboard" },
   { href: "/admin/retailers", label: "Retailers" },
   { href: "/admin/products", label: "Products" },
   { href: "/admin/orders", label: "Orders" },

@@ -2,6 +2,11 @@ import Link from "next/link";
 
 const ADMIN_CARDS = [
   {
+    href: "/admin/dashboard",
+    title: "Executive Dashboard",
+    description: "KPIs, sales trends, overdue aging, ML payment risk, and stockout alerts.",
+  },
+  {
     href: "/admin/retailers",
     title: "Retailers",
     description: "Create retailers, assign salespersons, and manage credit limits.",

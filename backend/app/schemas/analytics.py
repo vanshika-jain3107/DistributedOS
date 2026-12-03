@@ -23,6 +23,7 @@ class AnalyticsSummaryResponse(BaseModel):
     total_orders: int
     active_retailers: int
     sales_trend: list[SalesTrendPoint]
+    daily_sales_trend: list[SalesTrendPoint] = []
 
 
 class PaymentRiskItem(BaseModel):

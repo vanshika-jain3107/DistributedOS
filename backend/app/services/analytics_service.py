@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import sys
-from datetime import date
+from datetime import date, timedelta
 from decimal import Decimal
 from pathlib import Path
 
@@ -91,11 +91,13 @@ def get_analytics_summary(db: Session) -> AnalyticsSummaryResponse:
         .all()
     )
     sales_trend: list[SalesTrendPoint] = []
+    daily_sales_trend: list[SalesTrendPoint] = []
     if orders:
         ord_df = pd.DataFrame(
             [{"order_date": o[0], "total_amount": float(o[1])} for o in orders]
         )
-        ord_df["month"] = pd.to_datetime(ord_df["order_date"]).dt.to_period("M").astype(str)
+        ord_df["order_dt"] = pd.to_datetime(ord_df["order_date"], utc=True).dt.tz_localize(None)
+        ord_df["month"] = ord_df["order_dt"].dt.to_period("M").astype(str)
         grouped = (
             ord_df.groupby("month", as_index=False)
             .agg(total_sales=("total_amount", "sum"), order_count=("total_amount", "count"))
@@ -110,6 +112,27 @@ def get_analytics_summary(db: Session) -> AnalyticsSummaryResponse:
             for _, row in grouped.iterrows()
         ]
 
+        cutoff = pd.Timestamp(today - timedelta(days=89))
+        recent_df = ord_df[ord_df["order_dt"] >= cutoff].copy()
+        all_days = pd.date_range(end=pd.Timestamp(today), periods=90, freq="D").strftime("%Y-%m-%d")
+        if not recent_df.empty:
+            recent_df["day"] = recent_df["order_dt"].dt.strftime("%Y-%m-%d")
+            daily_grouped = (
+                recent_df.groupby("day")
+                .agg(total_sales=("total_amount", "sum"), order_count=("total_amount", "count"))
+                .reindex(all_days, fill_value=0)
+                .reset_index()
+                .rename(columns={"index": "day"})
+            )
+            daily_sales_trend = [
+                SalesTrendPoint(
+                    month=str(row["day"]),
+                    total_sales=Decimal(f"{float(row['total_sales']):.2f}"),
+                    order_count=int(row["order_count"]),
+                )
+                for _, row in daily_grouped.iterrows()
+            ]
+
     return AnalyticsSummaryResponse(
         total_sales=Decimal(total_sales),
         total_outstanding=Decimal(total_outstanding),
@@ -118,6 +141,7 @@ def get_analytics_summary(db: Session) -> AnalyticsSummaryResponse:
         total_orders=int(total_orders),
         active_retailers=int(active_retailers),
         sales_trend=sales_trend,
+        daily_sales_trend=daily_sales_trend,
     )
 
 

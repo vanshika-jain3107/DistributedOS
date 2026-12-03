@@ -26,7 +26,9 @@ export default function AdminSalespersonsPage() {
   }, [token]);
 
   useEffect(() => {
-    void loadSalespersons();
+    queueMicrotask(() => {
+      void loadSalespersons();
+    });
   }, [loadSalespersons]);
 
   async function toggleActive(sp: Salesperson) {

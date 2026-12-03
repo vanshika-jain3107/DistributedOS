@@ -45,11 +45,11 @@ from app.services.auth_service import hash_password  # noqa: E402
 RNG = random.Random(42)
 
 SALESPERSON_SEEDS = [
-    ("Aarav Mehta", "aarav.rep@distributor.local"),
-    ("Priya Nair", "priya.rep@distributor.local"),
-    ("Rohan Kulkarni", "rohan.rep@distributor.local"),
-    ("Sneha Sharma", "sneha.rep@distributor.local"),
-    ("Vikram Joshi", "vikram.rep@distributor.local"),
+    ("Aarav Mehta", "aarav.rep@distributor.com"),
+    ("Priya Nair", "priya.rep@distributor.com"),
+    ("Rohan Kulkarni", "rohan.rep@distributor.com"),
+    ("Sneha Sharma", "sneha.rep@distributor.com"),
+    ("Vikram Joshi", "vikram.rep@distributor.com"),
 ]
 
 PRODUCT_SEEDS = [

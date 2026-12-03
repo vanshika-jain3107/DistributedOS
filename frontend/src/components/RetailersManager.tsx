@@ -58,7 +58,9 @@ export function RetailersManager({ mode }: RetailersManagerProps) {
   }, [isAdmin, search, token]);
 
   useEffect(() => {
-    void loadData();
+    queueMicrotask(() => {
+      void loadData();
+    });
   }, [loadData]);
 
   function openCreateModal() {

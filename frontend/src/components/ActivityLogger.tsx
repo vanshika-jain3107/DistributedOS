@@ -46,7 +46,9 @@ export function ActivityLogger() {
   }, [retailerId, token]);
 
   useEffect(() => {
-    void loadData();
+    queueMicrotask(() => {
+      void loadData();
+    });
   }, [loadData]);
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {

@@ -201,4 +201,47 @@ export interface OverdueCollectionsResponse {
   items: OverdueInvoiceItem[];
 }
 
+export interface SalesTrendPoint {
+  month: string;
+  total_sales: string;
+  order_count: number;
+}
+
+export interface AnalyticsSummary {
+  total_sales: string;
+  total_outstanding: string;
+  overdue_amount: string;
+  low_stock_count: number;
+  total_orders: number;
+  active_retailers: number;
+  sales_trend: SalesTrendPoint[];
+  daily_sales_trend?: SalesTrendPoint[];
+}
+
+export interface PaymentRiskItem {
+  retailer_id: number;
+  business_name: string;
+  credit_limit: string;
+  current_balance: string;
+  credit_utilization_ratio: number;
+  avg_days_past_due: number;
+  overdue_invoice_count: number;
+  risk_score: number;
+  risk_tier: "HIGH" | "MEDIUM" | "LOW";
+}
+
+export interface DemandForecastItem {
+  product_id: number;
+  sku: string;
+  name: string;
+  category: string;
+  stock_quantity: number;
+  reorder_threshold: number;
+  avg_daily_demand: number;
+  projected_14d_demand: number;
+  days_until_stockout: number | null;
+  stockout_risk: "CRITICAL" | "WARNING" | "HEALTHY";
+}
+
+
 

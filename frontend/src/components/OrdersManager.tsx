@@ -56,7 +56,9 @@ export function OrdersManager({ mode }: OrdersManagerProps) {
   }, [statusFilter, token]);
 
   useEffect(() => {
-    void loadAll();
+    queueMicrotask(() => {
+      void loadAll();
+    });
   }, [loadAll]);
 
   async function handleStatusChange(orderId: number, nextStatus: OrderStatus) {
