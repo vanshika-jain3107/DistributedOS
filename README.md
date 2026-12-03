@@ -13,7 +13,11 @@
   - **Payment Delay Risk Classifier** (`RandomForestClassifier` saved to `analytics/models/payment_risk.joblib`).
   - **14-Day Product Demand & Stockout Forecaster** (Pandas rolling averages + `LinearRegression`).
 - **Executive Dashboard & Power BI Integration:** Interactive `/admin/dashboard` plus 4 denormalized MySQL views in `database/powerbi_views.sql`.
-
+👥 Team Contributions
+Avya Pareek (Data Analyst & Machine Learning Engineer)
+Bullet Predictive Analytics & ML: Designed and trained machine learning models (Random Forest classifier for Payment Delay Risk and Linear Regression for Product Demand Forecasting) using Python, Pandas, and Scikit-learn.
+Bullet Data Engineering: Automated synthetic historical data generation to simulate real-world distributor transactions.
+Bullet Business Intelligence: Created denormalized SQL views and built executive dashboards in Power BI Desktop for KPI tracking and aging reports.
 ---
 
 ## Project Structure
